@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Question</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#fff0f5;
+margin-top:100px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+}
+
+#flowers{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.flower{
+position:absolute;
+font-size:25px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(100vh)}
+}
+
+#page2,#page3{
+display:none;
+}
+
+.heart{
+font-size:120px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="flowers"></div>
+
+<div id="page1">
+<h2>Are you be my besti?</h2>
+<button onclick="yes1()">Yes</button>
+<button>No</button>
+</div>
+
+<div id="page2">
+<h2>Are you love Ronu?</h2>
+<button onclick="yes2()">Yes</button>
+<button>No</button>
+</div>
+
+<div id="page3">
+<h2>Congratulations Dear ❤️</h2>
+<div class="heart" onclick="showName()">❤️</div>
+<p>Tap the heart</p>
+<h2 id="result"></h2>
+</div>
+
+<script>
+
+function flowers(){
+for(let i=0;i<20;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"%";
+f.style.animationDuration=(Math.random()*3+2)+"s";
+document.getElementById("flowers").appendChild(f);
+}
+}
+
+function yes1(){
+flowers();
+setTimeout(()=>{
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="block";
+},1000);
+}
+
+function yes2(){
+flowers();
+setTimeout(()=>{
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="block";
+},1000);
+}
+
+function showName(){
+document.getElementById("result").innerHTML="R ❤️ S";
+}
+
+</script>
+
+</body>
+</html>
